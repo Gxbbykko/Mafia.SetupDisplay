@@ -46,12 +46,19 @@ Both borderless modes inherit the desktop refresh rate.
 - Compatible Mafia FusionFix installation.
 - Ultimate ASI Loader or compatible ASI loader.
 
+[![Download Mafia FusionFix](https://img.shields.io/badge/DOWNLOAD-MAFIA%20FUSIONFIX-2ea44f?style=for-the-badge&logo=github)](https://github.com/ThirteenAG/WidescreenFixesPack/releases/download/mafia/Mafia.FusionFix.zip)
+
+[Official FusionFix release page](https://github.com/ThirteenAG/WidescreenFixesPack/releases/tag/mafia) - developed and maintained by [ThirteenAG](https://github.com/ThirteenAG).
+
+Mafia.SetupDisplay is a companion patch, not a replacement for Mafia FusionFix.
+Install a compatible version of FusionFix first.
+
 Compatibility with untested executable versions and newer FusionFix
 WindowMode implementations is not guaranteed.
 
 ## Installation
 
-1. Download the release archive.
+1. Install a compatible version of [Mafia FusionFix](https://github.com/ThirteenAG/WidescreenFixesPack/releases/tag/mafia), then download the Mafia.SetupDisplay release archive.
 2. Close Mafia and Setup.exe.
 3. Extract the archive into the Mafia game directory.
 4. Execute Install.Setup.bat.
@@ -169,7 +176,7 @@ require further updates.
 ## Credits
 
 - Gxbbykko - Investigation, development and runtime validation.
-- ThirteenAG - Mafia FusionFix and Ultimate ASI Loader.
+- [ThirteenAG](https://github.com/ThirteenAG) - [Mafia FusionFix](https://github.com/ThirteenAG/WidescreenFixesPack/releases/tag/mafia) and [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader).
 - Illusion Softworks - Original Mafia game and engine.
 
 Mafia.SetupDisplay is an independent community modification,
