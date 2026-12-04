@@ -1,9 +1,12 @@
 # Mafia.SetupDisplay
 
+![Mafia.SetupDisplay promotional artwork](assets/artwork/mafia-setupdisplay-cover.jpg)
+
 ![Version](https://img.shields.io/badge/version-1.1.9-blue)
 ![Status](https://img.shields.io/badge/status-EOL-orange)
 ![Platform](https://img.shields.io/badge/platform-Win32-lightgrey)
 ![Language](https://img.shields.io/badge/language-C%2B%2B23-blue)
+![License](https://img.shields.io/badge/license-GPL--3.0--only-blue)
 
 Native display enhancements for Mafia: The City of Lost Heaven (2002).
 
@@ -72,6 +75,7 @@ using the native display-mode controls.
 
     Mafia.SetupDisplay.v1.1.9.zip
     |-- Install.Setup.bat
+    |-- LICENSE
     |-- scripts/
         |-- Mafia.SetupDisplay.asi
 
@@ -125,6 +129,27 @@ No independent FMV decoder replacement is included.
 
 Additional hardware and executable revisions may require validation.
 
+## Proof of concept
+
+The images below are actual captures from the tested v1.1.9 baseline, not simulated game screenshots.
+
+### Native Setup.exe display modes
+
+![All four native display modes](assets/proof/four-display-modes.png)
+
+[Exclusive fullscreen](assets/proof/exclusive-fullscreen.png) | [Borderless fullscreen](assets/proof/borderless-fullscreen.png) | [Windowed](assets/proof/windowed.png) | [Borderless windowed](assets/proof/borderless-windowed.png)
+
+The Setup dialog exposes the 280 Hz selection and both new borderless modes. Actual physical 280 Hz output was confirmed during runtime testing by the maintainer.
+
+### Intro playback, loading screens and gameplay
+
+![Runtime validation captures](assets/proof/runtime-validation.jpg)
+
+[Intro movie](assets/proof/intro-cinematic.jpg) | [Wide loading screen](assets/proof/wide-loading-screen.jpg) | [Centered profile menu](assets/proof/profile-menu.jpg) | [Gameplay](assets/proof/gameplay.jpg)
+
+The individual in-game images retain their original 2560 x 1440 framing, re-encoded as JPEGs for distribution. See [asset notes](assets/README.md) for provenance and evidence limitations.
+
+
 ## Investigation
 
 The reference directory contains the original investigation,
@@ -152,4 +177,10 @@ not an official FusionFix release.
 
 ## License
 
-See [LICENSE](LICENSE).
+Copyright (c) 2026 Gxbbykko.
+
+The original Mafia.SetupDisplay project software is released under the GNU General Public License, version 3 only (`GPL-3.0-only`). See [LICENSE](LICENSE).
+
+Corresponding source, including the build and installer-generation scripts, is available in this repository. For distributed binaries, use the matching release tag or build commit.
+
+Earlier MIT-licensed revisions retain their original licensing terms; their notice is preserved in [licenses/MIT-previous.txt](licenses/MIT-previous.txt). Third-party code and game assets remain subject to their respective rights and license terms. The GPL notice does not relicense Mafia or FusionFix.
