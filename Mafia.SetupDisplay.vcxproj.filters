@@ -1,0 +1,112 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="framework.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="pch.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="dllmain.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="pch.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files\Core">
+      <UniqueIdentifier>{87717CAA-0244-53A5-A809-9BDC8A41015C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Features">
+      <UniqueIdentifier>{36597ABA-95C7-5795-8654-745C3DA2563B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Features\RefreshRate">
+      <UniqueIdentifier>{9A52812A-DD59-5BE7-A04C-AD44C64E4656}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Features\DisplayModes">
+      <UniqueIdentifier>{2ADF6943-8962-59DC-8EC6-266BBF604E17}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Features\LoadingScreens">
+      <UniqueIdentifier>{67A72380-FBAD-5FE5-A960-BD346B1CF9FF}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Core">
+      <UniqueIdentifier>{C3D5DAB1-754B-579A-ACBA-B3CE106AB40F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Features">
+      <UniqueIdentifier>{81275192-7291-5025-A3E3-CBA186F4FF3B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Features\RefreshRate">
+      <UniqueIdentifier>{BA0AA159-43E9-5427-BB3A-563257919282}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Features\DisplayModes">
+      <UniqueIdentifier>{C2FC202C-176F-5E62-9863-50B963411D60}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Features\LoadingScreens">
+      <UniqueIdentifier>{CDB6BC25-445A-5CBB-B4C2-771DDD5F6D1E}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Initialization.h">
+      <Filter>Header Files\Core</Filter>
+    </ClInclude>
+    <ClCompile Include="Initialization.cpp">
+      <Filter>Source Files\Core</Filter>
+    </ClCompile>
+    <ClInclude Include="Diagnostics.h">
+      <Filter>Header Files\Core</Filter>
+    </ClInclude>
+    <ClCompile Include="Diagnostics.cpp">
+      <Filter>Source Files\Core</Filter>
+    </ClCompile>
+    <ClInclude Include="EngineProfile.h">
+      <Filter>Header Files\Core</Filter>
+    </ClInclude>
+    <ClCompile Include="EngineProfile.cpp">
+      <Filter>Source Files\Core</Filter>
+    </ClCompile>
+    <ClInclude Include="MemoryPatch.h">
+      <Filter>Header Files\Core</Filter>
+    </ClInclude>
+    <ClCompile Include="MemoryPatch.cpp">
+      <Filter>Source Files\Core</Filter>
+    </ClCompile>
+    <ClInclude Include="RefreshRate.h">
+      <Filter>Header Files\Features\RefreshRate</Filter>
+    </ClInclude>
+    <ClCompile Include="RefreshRate.cpp">
+      <Filter>Source Files\Features\RefreshRate</Filter>
+    </ClCompile>
+    <ClInclude Include="DisplayModes.h">
+      <Filter>Header Files\Features\DisplayModes</Filter>
+    </ClInclude>
+    <ClCompile Include="DisplayModes.cpp">
+      <Filter>Source Files\Features\DisplayModes</Filter>
+    </ClCompile>
+    <ClInclude Include="LoadingScreens.h">
+      <Filter>Header Files\Features\LoadingScreens</Filter>
+    </ClInclude>
+    <ClCompile Include="LoadingScreens.cpp">
+      <Filter>Source Files\Features\LoadingScreens</Filter>
+    </ClCompile>
+    <ClInclude Include="LoadingGeometry.h">
+      <Filter>Header Files\Features\LoadingScreens</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

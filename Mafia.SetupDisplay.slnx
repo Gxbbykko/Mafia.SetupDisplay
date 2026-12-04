@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Mafia.SetupDisplay.vcxproj" Id="ff2f5eaf-79b8-4c06-b354-3479568b99f7" />
+</Solution>

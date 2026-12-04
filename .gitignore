@@ -1,0 +1,45 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+
+# Build directories
+Release/
+Debug/
+Intermediate/
+Win32/
+x86/
+x64/
+dist/
+
+# Compiler and linker outputs
+*.obj
+*.pch
+*.pdb
+*.ipdb
+*.iobj
+*.ilk
+*.tlog
+*.lastbuildstate
+*.map
+*.exp
+*.lib
+*.res
+
+# Generated release artifacts
+*.asi
+*.dll
+*.exe
+*.zip
+Install.Setup.bat
+
+# Python
+__pycache__/
+*.pyc
+
+# Runtime and temporary files
+*.log
+*.bak
+*.tmp

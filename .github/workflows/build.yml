@@ -1,0 +1,122 @@
+name: Build Mafia.SetupDisplay
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Release Win32
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Configure MSBuild
+        uses: microsoft/setup-msbuild@v3
+        with:
+          vs-version: '[18.0,19.0)'
+
+      - name: Verify build environment
+        shell: pwsh
+        run: |
+          py -3 --version
+
+          if ($LASTEXITCODE -ne 0) {
+              throw "Python launcher unavailable."
+          }
+
+          MSBuild -version
+
+          if ($LASTEXITCODE -ne 0) {
+              throw "MSBuild unavailable."
+          }
+
+      - name: Build Release Win32
+        shell: pwsh
+        run: |
+          MSBuild Mafia.SetupDisplay.slnx /m /t:Rebuild /p:Configuration=Release /p:Platform=x86
+
+          if ($LASTEXITCODE -ne 0) {
+              throw "Compilation failed."
+          }
+
+      - name: Verify generated artifacts
+        shell: pwsh
+        run: |
+          $Packages = @(
+              Get-ChildItem -Recurse -File `
+                  -Filter Mafia.SetupDisplay.Test.zip
+          )
+
+          if ($Packages.Count -ne 1) {
+              throw "Expected exactly one generated ZIP."
+          }
+
+          $Package = $Packages[0]
+          $Output = $Package.DirectoryName
+
+          $ASI = Join-Path $Output 'Mafia.SetupDisplay.asi'
+          $BAT = Join-Path $Output 'Install.Setup.bat'
+
+          if (-not (Test-Path $ASI)) {
+              throw "ASI output missing."
+          }
+
+          if (-not (Test-Path $BAT)) {
+              throw "Installer output missing."
+          }
+
+          $Hash = (Get-FileHash $ASI -Algorithm SHA256).Hash
+
+          if ((Get-Content $BAT -Raw) -notmatch $Hash) {
+              throw "Installer checksum mismatch."
+          }
+
+          Write-Host "ASI_SHA256=$Hash"
+          Write-Host "INSTALLER=PASS"
+          Write-Host "BUILD=PASS"
+
+          New-Item -ItemType Directory -Path dist -Force |
+              Out-Null
+
+          Copy-Item $Package.FullName `
+              dist/Mafia.SetupDisplay.CI.zip -Force
+
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+
+          $Archive = [System.IO.Compression.ZipFile]::Open(
+              (Join-Path $PWD 'dist/Mafia.SetupDisplay.CI.zip'),
+              [System.IO.Compression.ZipArchiveMode]::Update
+          )
+
+          try {
+              [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
+                  $Archive,
+                  (Join-Path $PWD 'LICENSE'),
+                  'LICENSE'
+              ) | Out-Null
+          }
+          finally {
+              $Archive.Dispose()
+          }
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: Mafia.SetupDisplay-Win32
+          path: dist/Mafia.SetupDisplay.CI.zip
+          if-no-files-found: error
+          retention-days: 30
